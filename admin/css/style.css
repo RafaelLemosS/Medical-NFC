@@ -1,0 +1,279 @@
+/* ===========================================================
+   TEMA / VARIÁVEIS
+=========================================================== */
+:root {
+    --bg: #f0f2f5;
+    --bg-card: #ffffff;
+    --bg-hover: #e9eef5;
+
+    --text: #1e1e1e;
+    --text-soft: #555;
+
+    --primary: #0275d8;
+    --primary-light: #3b9bff;
+
+    --danger: #d9534f;
+    --warning: #f0ad4e;
+    --success: #28a745;
+
+    --border: #cfcfcf;
+}
+
+[data-theme="dark"] {
+    --bg: #121212;
+    --bg-card: #1e1e1e;
+    --bg-hover: #222;
+
+    --text: #f2f2f2;
+    --text-soft: #bbb;
+
+    --border: #333;
+}
+
+/* ===========================================================
+   GLOBAL
+=========================================================== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .2s, color .2s;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background .2s, transform .1s;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+input,
+select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ===========================================================
+   HEADER
+=========================================================== */
+header {
+    background: var(--primary);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 22px;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.head-actions button {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    padding: 6px 12px;
+    margin-left: 10px;
+    border-radius: 6px;
+    color: white;
+}
+
+/* ===========================================================
+   LOGIN SCREEN
+=========================================================== */
+.login-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: var(--bg-card);
+    padding: 30px;
+    width: 350px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+.login-box h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.login-box button {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+}
+
+/* ===========================================================
+   CONTAINER / FILTROS
+=========================================================== */
+.container {
+    max-width: 1200px;
+    margin: 22px auto;
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.add-btn {
+    background: var(--success);
+    color: white;
+}
+
+.pdf-btn {
+    background: #c7254e;
+}
+
+.excel-btn {
+    background: #1d6f42;
+}
+
+/* ===========================================================
+   TABELA
+=========================================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+table thead {
+    background: var(--primary);
+    color: white;
+}
+
+table th,
+table td {
+    padding: 14px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+    background: var(--bg-hover);
+}
+
+.edit-btn {
+    background: var(--warning);
+    color: white;
+}
+
+.delete-btn {
+    background: var(--danger);
+    color: white;
+}
+
+/* ===========================================================
+   MODAL
+=========================================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+    padding: 20px;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 650px;
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 14px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.modal-box h2 {
+    margin-top: 0;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    background: transparent;
+    font-size: 26px;
+    color: var(--danger);
+    cursor: pointer;
+    border: none;
+}
+
+.card-btn {
+    background: var(--primary-light);
+    color: white;
+    margin: 0 6px;
+}
+
+.card-btn:hover {
+    background: var(--primary);
+}
+
+/* FORM GRID */
+.modal-box form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+}
+
+.modal-box form button {
+    grid-column: span 2;
+    background: var(--primary);
+    color: white;
+    padding: 12px;
+    font-size: 17px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 700px) {
+    .modal-box form {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-box form button {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 500px) {
+    header {
+        font-size: 18px;
+        padding: 12px 16px;
+    }
+
+    .container {
+        padding: 16px;
+    }
+}
